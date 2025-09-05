@@ -2,60 +2,71 @@
 import React, { useState } from "react";
 
 const Contact = () => {
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
 
   const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    alert("Message submitted!"); // Replace with backend later
-    setForm({ name: "", email: "", message: "" });
+    try {
+      const response = await fetch("https://formspree.io/f/xpwjoenp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      if (response.ok) {
+        alert("Message sent successfully!");
+        setFormData({ name: "", email: "", message: "" });
+      } else {
+        alert("Something went wrong. Please try again.");
+      }
+    } catch (error) {
+      console.error("Form submission error:", error);
+      alert("Error sending message. Please try again later.");
+    }
   };
 
   return (
-    <div className="min-h-screen bg-red-50 flex justify-center items-center py-16 px-4">
-      <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-8 md:p-12">
-        <h2 className="text-3xl font-bold text-red-700 mb-6 text-center">
-          Contact Us
-        </h2>
-        <p className="text-center text-gray-600 mb-8">
-          Have questions or want to get in touch? Fill out the form below and
-          we’ll get back to you soon.
-        </p>
-
-        <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+    <div className="min-h-screen bg-red-50 flex items-center justify-center p-6">
+      <div className="w-full max-w-md bg-white rounded-2xl shadow-xl p-8">
+        <h2 className="text-3xl font-bold text-red-700 mb-6 text-center">Contact Us</h2>
+        <form onSubmit={handleSubmit} className="space-y-4">
           <input
             type="text"
             name="name"
-            value={form.name}
+            value={formData.name}
             onChange={handleChange}
             placeholder="Your Name"
-            className="border border-gray-300 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-red-500 transition"
+            className="w-full border-gray-300 border rounded-lg p-3 focus:ring-2 focus:ring-red-500 outline-none"
             required
           />
           <input
             type="email"
             name="email"
-            value={form.email}
+            value={formData.email}
             onChange={handleChange}
             placeholder="Your Email"
-            className="border border-gray-300 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-red-500 transition"
+            className="w-full border-gray-300 border rounded-lg p-3 focus:ring-2 focus:ring-red-500 outline-none"
             required
           />
           <textarea
             name="message"
-            value={form.message}
+            value={formData.message}
             onChange={handleChange}
             placeholder="Your Message"
-            className="border border-gray-300 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-red-500 transition h-32 resize-none"
+            className="w-full border-gray-300 border rounded-lg p-3 focus:ring-2 focus:ring-red-500 outline-none h-32 resize-none"
             required
           ></textarea>
-
           <button
             type="submit"
-            className="bg-red-700 text-white py-3 rounded-xl font-semibold hover:bg-red-800 transition duration-300"
+            className="w-full bg-red-700 text-white font-semibold py-3 rounded-lg hover:bg-red-800 transition-colors"
           >
             Send Message
           </button>
