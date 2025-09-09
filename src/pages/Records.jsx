@@ -45,10 +45,7 @@ const Records = () => {
      <div className="min-h-screen bg-gradient-to-br from-[#8B0000] via-[#330000] to-[#111111] py-12 px-4 mt-20">
       <div className="container mx-auto max-w-6xl">
 
-        {/* Main Heading */}
-        <h1 className="text-5xl font-extrabold text-center text-white mb-16 drop-shadow-lg tracking-wide">
-          #WeAreRedWingz
-        </h1>
+      
 
         {/* Best Players */}
         <h2 className="text-4xl font-bold text-center text-yellow-300 mb-10 drop-shadow-md">
