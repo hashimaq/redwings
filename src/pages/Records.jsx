@@ -8,7 +8,7 @@ import hamzaImg from "../assets/players/hamza.png";
 import baigImg from "../assets/players/baig.png";
 
 const bestPlayers = [
-  { name: "Hashim Ahmad", role: "Best Batsman", img: hashimImg },
+  { name: "Hashim Qureshi", role: "Best Batsman", img: hashimImg },
   { name: "Ahmad Akram", role: "Best Bowler", img: ahmadImg },
   { name: "Farhan Kharl", role: "Best Spinner", img: farhanImg },
   { name: "Hamza Intezar", role: "Best Fielder", img: hamzaImg },
