@@ -2,66 +2,67 @@
 import React, { useState } from "react";
 
 const PlayerCard = ({ player }) => {
-  const [showModal, setShowModal] = useState(false);
+  const [open, setOpen] = useState(false);
 
   return (
     <>
-      {/* Card showing only Name + Jersey */}
+      {/* Card */}
       <div
-        className="bg-white rounded-xl shadow-lg p-4 flex flex-col items-center cursor-pointer hover:scale-105 transition-transform duration-300"
-        onClick={() => setShowModal(true)}
+        onClick={() => setOpen(true)}
+        className="cursor-pointer bg-[#1a1a1a] rounded-xl shadow-lg hover:shadow-2xl transition duration-300 p-4 flex flex-col items-center"
       >
-        <h3 className="text-xl font-bold text-red-700">{player.name}</h3>
-        <span className="bg-red-700 text-white px-3 py-1 rounded-full mt-2 font-semibold text-sm">
-          #{player.jersey}
-        </span>
+        <img
+          src={player.img}
+          alt={player.name}
+          className="w-28 h-28 object-cover rounded-full border-4 border-yellow-400 mb-4"
+        />
+        <h2 className="text-lg font-bold text-yellow-400">{player.name}</h2>
+        <p className="text-sm text-gray-300">Jersey #{player.jersey}</p>
       </div>
 
-      {/* Modal showing full details */}
-      {showModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70">
-          <div className="bg-white rounded-xl max-w-md w-full p-6 relative shadow-xl">
+      {/* Modal */}
+      {open && (
+        <div className="fixed inset-0 z-50 bg-black bg-opacity-70 flex items-center justify-center p-4">
+          <div className="bg-[#222] text-white rounded-xl shadow-2xl max-w-md w-full p-6 relative">
             {/* Close Button */}
             <button
-              className="absolute top-3 right-3 text-gray-700 text-lg font-bold"
-              onClick={() => setShowModal(false)}
+              onClick={() => setOpen(false)}
+              className="absolute top-3 right-3 text-gray-400 hover:text-yellow-400"
             >
-              &times;
+              ✕
             </button>
 
             {/* Player Image */}
-            <img
-              src={player.img}
-              alt={player.name}
-              className="w-40 h-40 mx-auto rounded-full object-cover border-4 border-red-700"
-            />
-
-            {/* Player Details */}
-            <h2 className="text-2xl font-bold text-red-700 text-center mt-4">{player.name}</h2>
-            <p className="text-gray-700 mt-2 font-semibold text-center">{player.role}</p>
-            {player.battingStyle && <p className="text-gray-600 text-center">Batting: {player.battingStyle}</p>}
-            {player.bowlingStyle && <p className="text-gray-600 text-center">Bowling: {player.bowlingStyle}</p>}
-
-            {/* Captain / Vice-Captain */}
-            <div className="mt-2 flex justify-center space-x-2">
-              {player.captain && (
-                <span className="bg-yellow-400 text-red-700 px-2 py-1 rounded-full text-xs font-bold">
-                  Captain
-                </span>
-              )}
-              {player.viceCaptain && (
-                <span className="bg-gray-300 text-gray-800 px-2 py-1 rounded-full text-xs font-bold">
-                  Vice-Captain
-                </span>
-              )}
+            <div className="flex flex-col items-center mb-4">
+              <img
+                src={player.img}
+                alt={player.name}
+                className="w-32 h-32 object-cover rounded-full border-4 border-yellow-400 shadow-lg mb-3"
+              />
+              <h2 className="text-2xl font-bold text-yellow-400">{player.name}</h2>
+              <p className="text-gray-300">Jersey #{player.jersey}</p>
             </div>
 
-            {/* Highlights */}
-            <ul className="list-disc list-inside mt-3 text-gray-700">
-              {player.highlights.map((h, i) => (
-                <li key={i}>{h}</li>
-              ))}
-            </ul>
+            {/* Player Details */}
+            <div className="space-y-2">
+              {player.role && (
+                <p className="text-gray-200">
+                  <span className="font-semibold text-yellow-400">Role:</span> {player.role}
+                </p>
+              )}
+              {player.battingStyle && (
+                <p className="text-gray-200">
+                  <span className="font-semibold text-yellow-400">Batting:</span>{" "}
+                  {player.battingStyle}
+                </p>
+              )}
+              {player.bowlingStyle && (
+                <p className="text-gray-200">
+                  <span className="font-semibold text-yellow-400">Bowling:</span>{" "}
+                  {player.bowlingStyle}
+                </p>
+              )}
+            </div>
           </div>
         </div>
       )}

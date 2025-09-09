@@ -12,7 +12,7 @@ import Squad from "./pages/Squad";
 import Captains from "./pages/Captains";
 import Journey from "./pages/Journey";
 import Records from "./pages/Records";
-import Gallery from "./pages/Gallery";
+import Memories from "./pages/Memories";
 import Contact from "./pages/Contact";
 
 const App = () => {
@@ -29,7 +29,7 @@ const App = () => {
             <Route path="/captains" element={<Captains />} />
             <Route path="/journey" element={<Journey />} />
             <Route path="/records" element={<Records />} />
-            <Route path="/gallery" element={<Gallery />} />
+            <Route path="/memories" element={<Memories />} />
             <Route path="/contact" element={<Contact />} />
           </Routes>
         </div>

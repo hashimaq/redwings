@@ -1,19 +1,15 @@
-// src/pages/Contact.jsx
 import React, { useState } from "react";
 
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
+  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [loading, setLoading] = useState(false);
 
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
+  const handleChange = (e) =>
+    setFormData((s) => ({ ...s, [e.target.name]: e.target.value }));
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true);
     try {
       const response = await fetch("https://formspree.io/f/xpwjoenp", {
         method: "POST",
@@ -27,50 +23,73 @@ const Contact = () => {
       } else {
         alert("Something went wrong. Please try again.");
       }
-    } catch (error) {
-      console.error("Form submission error:", error);
+    } catch (err) {
+      console.error(err);
       alert("Error sending message. Please try again later.");
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-red-50 flex items-center justify-center p-6">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-xl p-8">
-        <h2 className="text-3xl font-bold text-red-700 mb-6 text-center">Contact Us</h2>
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <input
-            type="text"
-            name="name"
-            value={formData.name}
-            onChange={handleChange}
-            placeholder="Your Name"
-            className="w-full border-gray-300 border rounded-lg p-3 focus:ring-2 focus:ring-red-500 outline-none"
-            required
-          />
-          <input
-            type="email"
-            name="email"
-            value={formData.email}
-            onChange={handleChange}
-            placeholder="Your Email"
-            className="w-full border-gray-300 border rounded-lg p-3 focus:ring-2 focus:ring-red-500 outline-none"
-            required
-          />
-          <textarea
-            name="message"
-            value={formData.message}
-            onChange={handleChange}
-            placeholder="Your Message"
-            className="w-full border-gray-300 border rounded-lg p-3 focus:ring-2 focus:ring-red-500 outline-none h-32 resize-none"
-            required
-          ></textarea>
-          <button
-            type="submit"
-            className="w-full bg-red-700 text-white font-semibold py-3 rounded-lg hover:bg-red-800 transition-colors"
-          >
-            Send Message
-          </button>
-        </form>
+     <div className="min-h-screen bg-gradient-to-br from-[#8B0000] via-[#330000] to-[#111111] py-12 px-4 mt-20">
+      <div className="max-w-xl mx-auto">
+        <div className="bg-[#0f0f10] border border-yellow-400/10 rounded-2xl shadow-2xl p-8">
+          <h2 className="text-3xl md:text-4xl font-extrabold text-yellow-400 mb-4 text-center">
+            Contact Us
+          </h2>
+          <p className="text-gray-200 text-center mb-6">
+            Have feedback or a question about Red Wings? Send us a message — we check all submissions.
+          </p>
+
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <input
+              name="name"
+              value={formData.name}
+              onChange={handleChange}
+              placeholder="Your Name"
+              className="w-full bg-[#111] border border-[#262626] text-white rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-yellow-400 transition"
+              required
+            />
+
+            <input
+              name="email"
+              type="email"
+              value={formData.email}
+              onChange={handleChange}
+              placeholder="Your Email"
+              className="w-full bg-[#111] border border-[#262626] text-white rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-yellow-400 transition"
+              required
+            />
+
+            <textarea
+              name="message"
+              value={formData.message}
+              onChange={handleChange}
+              placeholder="Your Message"
+              rows={6}
+              className="w-full bg-[#111] border border-[#262626] text-white rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-yellow-400 transition resize-none"
+              required
+            />
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full rounded-2xl shadow-md py-3 font-semibold transition transform active:scale-95"
+              style={{
+                background:
+                  "linear-gradient(90deg, #FFD700 0%, #FFA500 100%)",
+                color: "#111",
+              }}
+            >
+              {loading ? "Sending..." : "Send Message"}
+            </button>
+          </form>
+
+          <p className="text-gray-400 text-sm text-center mt-4">
+            Created by Hashim Qureshi · Red Wings
+          </p>
+        </div>
       </div>
     </div>
   );

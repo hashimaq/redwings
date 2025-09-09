@@ -51,44 +51,46 @@ const matches = [
   { id: 21, thumbnail: m21, fullImg: m21 },
   { id: 22, thumbnail: m22, fullImg: m22 },
   { id: 23, thumbnail: m23, fullImg: m23 },
-  { id: 24, thumbnail: m24, fullImg: m24 }
+  { id: 24, thumbnail: m24, fullImg: m24 },
 ];
 
 const Journey = () => {
   const [selectedMatch, setSelectedMatch] = useState(null);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-red-50 to-red-100 py-10">
-      <div className="container mx-auto px-4">
-
+    <div className="min-h-screen bg-gradient-to-br from-[#8B0000] via-[#330000] to-[#111111] py-12 px-4 mt-20">
+      <div className="container mx-auto">
         {/* Intro */}
-        <h1 className="text-4xl font-bold text-red-700 text-center mb-6">
+        <h1 className="text-4xl md:text-5xl font-extrabold text-center text-yellow-300 mb-6 drop-shadow-lg mt-20">
           The Journey of Red Wings
         </h1>
 
-        <p className="text-gray-700 text-lg md:text-xl mb-8 text-center max-w-4xl mx-auto">
-          Red Wings is Muridke's most popular hard ball cricket team. Alongside the outdoor hard ball team,
-          it also boasts a strong indoor cricket squad. Known for dedication, talent, and teamwork, Red Wings
-          has consistently demonstrated sportsmanship and a passion for the game, making it a favorite among
-          fans and aspiring players alike.
+        <p className="text-gray-200 text-lg md:text-xl mb-10 text-center max-w-4xl mx-auto opacity-90">
+          Red Wings is Muridke's most popular hard ball cricket team. Alongside the outdoor squad,
+          it also boasts a strong indoor cricket team. Known for dedication, talent, and teamwork,
+          Red Wings has consistently demonstrated sportsmanship and passion for the game.
         </p>
 
         {/* First Match */}
-        <h2 className="text-3xl font-semibold text-red-600 mb-4">The First Ever Match – January 2019</h2>
-        <p className="text-gray-700 text-lg mb-8">
-          Led by Hashim Ahmad, the first ever Red Wings match saw Aman hitting a sensational first-ball six. 
+        <h2 className="text-3xl font-bold text-red-500 mb-4 text-center">
+          The First Ever Match – January 2019
+        </h2>
+        <p className="text-gray-200 text-lg mb-10 max-w-3xl mx-auto text-center opacity-90">
+          Led by Hashim Ahmad, the first Red Wings match saw Aman hitting a sensational first-ball six. 
           Ahmad Akram and Mujahid Saleem took key wickets, while AbdulRehman and Hashim formed a solid partnership 
           that guided the team to victory. This historic win boosted team confidence and laid the foundation 
           for a successful squad.
         </p>
 
         {/* Matches Grid */}
-        <h2 className="text-3xl font-semibold text-red-600 mb-6">Memorable Matches</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-          {matches.map(match => (
+        <h2 className="text-3xl font-bold text-yellow-300 mb-8 text-center">
+          Memorable Matches
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+          {matches.map((match) => (
             <div
               key={match.id}
-              className="bg-white shadow-lg rounded-xl overflow-hidden cursor-pointer hover:shadow-2xl transition-shadow duration-300"
+              className="bg-black border border-yellow-400 rounded-2xl shadow-lg hover:shadow-yellow-500/50 overflow-hidden cursor-pointer transition-transform transform hover:scale-105"
               onClick={() => setSelectedMatch(match)}
             >
               <img
@@ -96,7 +98,7 @@ const Journey = () => {
                 alt={`Match ${match.id} Scorecard`}
                 className="w-full h-48 object-cover"
               />
-              <p className="text-gray-700 font-medium mt-2 text-center p-2">
+              <p className="text-yellow-300 font-semibold text-center py-3">
                 Match {match.id} Scorecard
               </p>
             </div>
@@ -106,15 +108,15 @@ const Journey = () => {
         {/* Modal */}
         {selectedMatch && (
           <div
-            className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4"
+            className="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 p-4"
             onClick={() => setSelectedMatch(null)}
           >
             <div
-              className="bg-white p-4 rounded-lg max-w-3xl max-h-[90vh] overflow-auto relative"
-              onClick={e => e.stopPropagation()}
+              className="bg-black border-2 border-yellow-400 rounded-xl p-4 max-w-3xl max-h-[90vh] overflow-auto relative"
+              onClick={(e) => e.stopPropagation()}
             >
               <button
-                className="absolute top-2 right-2 text-red-700 font-bold text-2xl"
+                className="absolute top-2 right-3 text-red-500 font-bold text-3xl hover:text-yellow-400"
                 onClick={() => setSelectedMatch(null)}
               >
                 ×

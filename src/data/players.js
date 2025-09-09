@@ -13,11 +13,13 @@ import mateenImg from "../assets/players/mateen.png";
 import sheriImg from "../assets/players/sheri.png";
 import hamzaImg from "../assets/players/hamza.png";
 import akramImg from "../assets/players/ahmad.png";
+import shaniImg from "../assets/players/shani.jpg";
+import hashaamImg from "../assets/players/hashaam.jpg";
 
 const players = [
   {
-    id: 25,
-    name: "Hashim Ahmad",
+    id: 1,
+    name: "Hashim Qureshi",
     jersey: 25,
     role: "Batsman",
     battingStyle: "Right-hand",
@@ -29,7 +31,7 @@ const players = [
     img: hashimImg
   },
   {
-    id: 24,
+    id: 13,
     name: "Hanzla Mansoor",
     jersey: 24,
     role: "Bowler",
@@ -38,7 +40,7 @@ const players = [
     img: hanzlaImg
   },
   {
-    id: 7,
+    id: 3,
     name: "AbdulRehman",
     jersey: 7,
     role: "Wicket Keeper Batsman",
@@ -50,7 +52,7 @@ const players = [
     img: abdulImg
   },
   {
-    id: 17,
+    id: 4,
     name: "Aman",
     jersey: 17,
     role: "Batsman",
@@ -59,7 +61,7 @@ const players = [
     img: amanImg
   },
   {
-    id: 5,
+    id: 7,
     name: "Numan Ahsan",
     jersey: 5,
     role: "Bowler",
@@ -68,7 +70,7 @@ const players = [
     img: numanImg
   },
   {
-    id: 9,
+    id: 8,
     name: "Farhan Kharl",
     jersey: 9,
     role: "Bowler",
@@ -77,7 +79,7 @@ const players = [
     img: farhanImg
   },
   {
-    id: 8,
+    id: 12,
     name: "Ahmad Baig",
     jersey: 8,
     role: "All-Rounder",
@@ -89,7 +91,7 @@ const players = [
     img: ahmadBaigImg
   },
   {
-    id: 18,
+    id: 11,
     name: "Mujahid Saleem",
     jersey: 18,
     role: "Captain, Batsman",
@@ -104,7 +106,7 @@ const players = [
     img: mujahidImg
   },
   {
-    id: 10,
+    id: 6,
     name: "Abdul Mateen",
     jersey: 10,
     role: "All-Rounder",
@@ -113,7 +115,7 @@ const players = [
     img: mateenImg
   },
   {
-    id: 55,
+    id: 5,
     name: "Sheri Gujjar",
     jersey: 55,
     role: "All-Rounder (Opener)",
@@ -123,7 +125,7 @@ const players = [
     img: sheriImg
   },
   {
-    id: 29,
+    id: 9,
     name: "Hamza Intezar",
     jersey: 29,
     role: "All-Rounder",
@@ -133,7 +135,7 @@ const players = [
     img: hamzaImg
   },
   {
-    id: 14,
+    id: 2,
     name: "Ahmad Akram",
     jersey: 14,
     role: "Bowler",
@@ -143,6 +145,31 @@ const players = [
       "Best bowling figures by a fast bowler"
     ],
     img: akramImg
+  },
+    {
+    id: 14,
+    name: "Shani",
+    jersey: 55,
+    role: "All-Rounder",
+    battingStyle: "Left-hand",
+    highlights: [
+      "Match Winner of Red Wings",
+      "Handy in Middle order",
+      
+    ],
+    img: shaniImg
+  },
+    {
+    id: 10,
+    name: "Hashaam Ahmad",
+    jersey: 10,
+    role: "Bowler",
+    bowlingStyle: "Right-hand Fast",
+    highlights: [
+     "Opening Bowler of Red Wings",
+     "Youngest Player"
+    ],
+    img: hashaamImg
   }
 ];
 
